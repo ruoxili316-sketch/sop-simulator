@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>On the line · Automotive S&amp;OP case study</title>
+<link rel="stylesheet" href="demo.css">
+</head>
+<body>
+<main>
+<nav><span><i></i> AUTOMOTIVE &nbsp; / &nbsp; S&amp;OP CASE STUDY</span><a href="../index.html">Full simulator ↗</a></nav>
+<header>
+<div><h1>Can you keep orders<br>moving?</h1>
+<p>One assembly plant. Six suppliers. 100 vehicles due each month. Choose a disruption and see what your decision costs over a year.</p></div>
+<svg viewBox="0 0 410 175" aria-hidden="true" class="car">
+<defs><pattern id="grid" width="14" height="14" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1" fill="#b4bdd6"/></pattern>
+<g id="wheel"><circle r="24" fill="#182a44"/><circle r="15" fill="#eef2fc"/><circle r="10" fill="#748aaf"/><path d="M-12 0H12M0 -12V12M-9 -9L9 9M-9 9L9 -9" stroke="#eef2fc" stroke-width="3"/><circle r="4" fill="#182a44"/></g></defs>
+<rect width="410" height="175" fill="url(#grid)"/>
+<g stroke="#859ad0" stroke-width="1" fill="none"><path d="M5 144H408M46 15V158M366 15V158M46 25H366" stroke-dasharray="4 5"/><path d="M51 21L46 25L51 29M361 21L366 25L361 29M68 64H9M42 76H22M34 90H2"/></g>
+<ellipse cx="210" cy="144" rx="166" ry="6" fill="#ced6e7"/>
+<path fill="#3156ce" d="M46 114L52 83L99 73L138 49Q147 43 192 43Q220 43 242 54L285 78Q344 84 358 98L366 122L352 130H57L43 123Z"/>
+<path fill="#577ff2" d="M52 83L100 73L138 49Q150 43 192 43Q220 43 242 54L285 78L351 93L240 86L49 98Z"/>
+<path fill="#192e53" d="M109 76L143 52Q155 47 198 48Q220 48 235 56L272 78Z"/>
+<path fill="#cde1fa" d="M117 74L146 54Q155 51 175 51L169 75ZM184 51Q216 50 233 59L259 75H181Z"/>
+<path d="M180 78L178 118M116 78L133 119H249L262 81M45 114H75M327 115H363" fill="none" stroke="#173486" stroke-width="2"/>
+<path d="M139 87H151M192 87H204" stroke="#ebf4ff" stroke-width="3" stroke-linecap="round"/>
+<path d="M320 91L354 98L357 104L331 101Z" fill="white"/><path d="M50 88L81 84L69 94H49Z" fill="#ff8354"/>
+<use href="#wheel" x="99" y="120"/><use href="#wheel" x="300" y="120"/>
+</svg>
+</header>
+<div class="workspace">
+<aside>
+<h2><em>01</em> Choose a challenge</h2>
+<div id="cases"></div>
+<h2><em>02</em> Make a decision</h2>
+<label for="action">Management response</label>
+<select id="action"></select>
+<p id="actionInfo"></p>
+<button id="reset">↺ Reset example</button>
+</aside>
+<article>
+<div class="top"><h2>12-month outlook</h2><span id="timing"></span></div>
+<p id="brief"></p>
+<div id="cards" aria-live="polite"></div>
+<div class="top"><h3>Monthly performance</h3><select aria-label="Monthly metric" id="metric"></select></div>
+<div id="legend"></div>
+<div id="chart"></div>
+<div id="readout"></div>
+<section aria-live="polite"><h3 id="headline"></h3><p id="story"></p></section>
+</article>
+</div>
+<footer>Illustrative USD assumptions · Contribution excludes fixed costs and taxes. <a href="../index.html">Explore assumptions and formulas ↗</a></footer>
+</main>
+<script src="../engine.js"></script>
+<script src="demo.js"></script>
+</body>
+</html>

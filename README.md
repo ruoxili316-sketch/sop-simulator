@@ -2,9 +2,15 @@
 
 Explore how demand changes, parts shortages and logistics constraints affect vehicle production, customer deliveries and financial performance over a rolling 12-month horizon.
 
+## Portfolio demo
+
+Open the [interactive case study](demo/index.html) for six guided scenarios. Select a decision, switch metrics, toggle chart lines and select a month to compare all three plans. The inventory cut scenario also includes a battery transport disruption to test the smaller buffer.
+
+Both pages use [engine.js](engine.js) for operations and financial results. Demo choices are independent of edits in the full simulator. To add the case study to a static site, copy the demo folder and the four root web files together under a path such as /sop/ and link to /sop/demo/. Keep the relative paths intact so visitors can open the full simulator.
+
 ## Run locally
 
-Download or clone this repository and open [index.html](index.html) in a browser. Keep [styles.css](styles.css) and [app.js](app.js) in the same folder. No server, installation or build step is required. Changes are held in memory and reloading restores the defaults.
+Download or clone this repository and open [index.html](index.html) in a browser. Keep [engine.js](engine.js), [styles.css](styles.css) and [app.js](app.js) in the same folder. No server, installation or build step is required. Changes are held in memory and reloading restores the defaults.
 
 ## Try a supply disruption
 
