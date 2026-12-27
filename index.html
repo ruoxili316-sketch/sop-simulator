@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Vehicle S&amp;OP simulator</title>
+<link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+<main>
+<header><div><strong>OPERATIONS / ROLLING 12 MONTHS</strong><h1>Vehicle S&amp;OP simulator</h1></div><button id="reset">Reset entire plan</button></header>
+<section style="margin-top:20px">
+<div class="row"><h2>Business challenges</h2><div class="row"><select aria-label="Challenge type" id="kind"></select><button id="add">+ Add challenge</button><button id="clear">Clear challenges</button></div></div>
+<p>Add events starting in the selected month. Overlapping changes multiply and round to whole units. Inventory mandates reduce safety targets only. Toggle an event to isolate its impact.</p>
+<div id="events"></div></section>
+<section><div class="row"><h2>Management decision center</h2><div class="row"><select id="action" aria-label="Management response"></select><button id="respond">+ Add response</button><button id="clearActions">Clear responses</button></div></div>
+<p>Add units per month after disruptions. Overtime adds assembly capacity. Alternate suppliers and freight add capacity only on their respective routes. Pre-building raises the selected stock target for the chosen months. Schedule it before a shortage to build a buffer.</p>
+<div id="actions"></div></section>
+<section>
+<div class="row"><h2 id="range"></h2><button id="advance">Advance one month →</button></div>
+<p>All three plans start with the same inventory and backlog. Advancing uses the first month’s results after responses for all three plans and repeats the last baseline inputs in the new month.</p>
+<div class="scroll"><table style="margin:16px 0"><thead><tr><th>12 months</th><th>New demand</th><th>Built</th><th>Delivered</th><th>Final backlog</th><th>Final vehicles</th><th>Final parts</th><th>Peak backlog</th><th>Months in backlog</th></tr></thead><tbody id="summary"></tbody></table></div>
+<p id="impact"></p></section>
+<section><div class="row"><h2>Financial impact · <span id="moneyPeriod"></span></h2><select id="scopeMoney" aria-label="Financial period"><option>12-month total</option><option>Selected month</option></select></div>
+<p>Select any underlined amount to see its formula and inputs. Illustrative USD estimates. Impacts compare net contribution before fixed costs and taxes. A positive benefit means the response improved contribution after premiums.</p>
+<div id="moneyCards"></div>
+<details open><summary>Financial comparison in USD</summary>
+<div class="scroll"><table><thead><tr><th>Measure</th><th>Baseline</th><th>With challenges</th><th>After responses</th><th>Challenge − baseline</th><th>Response − challenge</th></tr></thead><tbody id="moneyBody"></tbody></table></div>
+<p>Cost rows show positive expenses. A negative cost change is a saving. Closing balances are snapshots. Figures round to whole dollars after calculation.</p></details>
+<details><summary>Edit prices and cost assumptions</summary><div id="rates"></div><button id="defaultRates">Restore example rates</button>
+<p>Rates apply to all months and scenarios. Parts include normal inbound freight. Vehicle cost equals six parts plus assembly. Standard cost of deliveries includes normal outbound freight.</p></details>
+<details><summary>How costs are calculated</summary><ul>
+<li>Net contribution equals delivered revenue less standard cost of deliveries, holding cost, backlog cost and response premiums. Open orders show potential future revenue and are excluded from sales until delivery.</li>
+<li>Holding cost uses average opening and closing inventory value times the annual rate divided by 12. Each vehicle still overdue at month-end incurs one month of backlog cost.</li>
+<li>Only units used beyond the disrupted capacity incur premiums. Overtime applies to builds, extra carriers to shipments, and alternate supply and expedited freight to receipts. Both sourcing and freight can apply to the same part.</li>
+<li>Pre-building increases inventory carrying costs and may use premium capacity. There is no separate setup charge. Unused capacity is free. Fixed overhead, downtime charges and lost sales are excluded.</li></ul></details></section>
+<section><div class="row"><h2>Monthly comparison</h2><select aria-label="Comparison metric" id="metric"></select></div>
+<p id="caption"></p><p><span style="color:#087568">● Baseline</span> · <span style="color:#a4440b">● With challenges</span> · <span style="color:#3457a0">● After responses</span> · Δ compares responses with challenges alone. Select a month to inspect it.</p>
+<div class="scroll"><div id="months"></div></div>
+<label>Inspect monthly results and parts for <select id="view"><option>Baseline</option><option>With challenges</option><option selected>After responses</option></select></label>
+<details><summary>Monthly results for selected plan</summary>
+<div class="scroll"><table><thead><tr><th>Month</th><th>New demand</th><th>Prior backlog</th><th>Start vehicles</th><th>Build needed</th><th>Kits</th><th>Built</th><th>Delivered</th><th>End vehicles</th><th>Vehicle target</th><th>Parts below target</th><th>Backlog</th></tr></thead><tbody id="ledger"></tbody></table></div></details>
+</section>
+<section><div class="row"><h2 id="period"></h2><button id="copy">Copy demand, capacities and targets forward</button></div>
+<p id="effective"></p><p id="due"></p><p style="margin-bottom:14px">Highlighted values show what the simulation uses for the selected plan. White fields below them edit the baseline. Responses affect only the third plan. Opening stocks carry forward automatically. Edit them in the first visible month. Safety stock is a month-end target. Customer orders can draw on both buffers.</p><div class="grid" id="plan"></div><button id="targets">Apply only safety stock targets to later months</button></section>
+<section class="dark" aria-live="polite"><div class="grid" id="results"></div><div class="track"><div id="fill"></div></div><p id="why"></p><p id="status"></p></section>
+<section><h2>2 &nbsp; Check parts and inbound logistics</h2>
+<p>One unit of each part per vehicle. Edit any white field. Orange rows indicate a build shortage. Highlighted end stocks fall below target. Coverage includes opening stock.</p>
+<div class="scroll"><table><thead><tr><th>Supplier / part</th><th>Supply cap</th><th>Inbound cap</th><th>Start stock</th><th>Safety target</th><th>Receipts</th><th>Build coverage</th><th>Missing</th><th>End stock</th></tr></thead><tbody id="parts"></tbody></table></div>
+<p style="margin-top:12px">All quantities are units per month or stock in units. Inbound limits apply separately to each supplier.</p></section>
+<section><h2>3 &nbsp; Review the production and delivery plan</h2><div id="flow"></div>
+<details open><summary>How the calculation works</summary><ol>
+<li>Required build equals orders due plus the finished vehicle safety stock target minus opening vehicles, with a minimum of zero.</li>
+<li>For each part, order the required build plus its safety stock target minus opening stock, with a minimum of zero. Receipts are capped by both supplier output and inbound transport. Orders are fixed before other constraints are applied.</li>
+<li>The scarcest part determines how many complete kits are available. Assembly is limited by kits, plant capacity and required build. Each vehicle consumes one of every part.</li>
+<li>Ship up to demand and outbound capacity. Unshipped vehicles and unused parts stay in ending stock. Unmet demand is the delivery gap.</li></ol>
+<p>Each month adds prior backlog to new orders. Ending stock becomes next month’s opening stock. One model, whole units. All receipts are usable this month. No lead times or yield losses. The plan restores vehicle stock before holding back parts for their own targets. Clearing challenges keeps baseline edits. Refreshing resets the plan.</p></details></section>
+</main>
+<dialog id="formula" aria-labelledby="formulaTitle">
+<header class="row"><div><small id="formulaContext"></small><h2 id="formulaTitle"></h2></div><div><button id="backCalc">← Back</button> <button id="closeCalc">Close</button></div></header>
+<div id="formulaBody"></div><footer>Select an underlined amount for more detail. USD calculations use unrounded values. The summary rounds to whole dollars.</footer>
+</dialog>
+<script src="./app.js"></script>
+</body>
+</html>
