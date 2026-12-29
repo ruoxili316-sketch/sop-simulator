@@ -13,7 +13,7 @@ function simulate([d,a,o,f,target],rows){
 }
 
 function base(){
- return [100,105,110,10,10,...names.flatMap((_,i)=>[105+i,110,20,20])]
+ return [1000,1050,1100,100,100,...names.flatMap((_,i)=>[1050+i*10,1100,200,200])]
 }
 const assumptions=[
  ['Vehicle selling price',40000],['Assembly per vehicle',4500],['Delivery per vehicle',500],

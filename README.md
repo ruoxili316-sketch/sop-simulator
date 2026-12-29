@@ -17,11 +17,11 @@ Download or clone this repository and open [index.html](index.html) in a browser
 1. Select the first month and add an **Inbound logistics disruption** for the battery pack. Set the cut to 30% for three months.
 2. In the management decision center, add **Expedited inbound freight** for the same supplier and months. Enter 33 extra units per month.
 3. Compare closing backlog across **Baseline**, **With challenges** and **After responses**. Inspect each plan to see the component balances.
-4. Click the underlined financial amounts to trace the formulas and monthly inputs. Under the example rates, the response avoids a peak backlog of 39 vehicles and improves 12-month contribution by $69,610 compared with taking no action.
+4. Click the underlined financial amounts to trace the formulas and monthly inputs. Under the example rates, the response reduces peak backlog from 390 to 291 vehicles and improves 12-month contribution by $492,403 compared with taking no action.
 
 ## How the model works
 
-The default plan starts with 100 new orders per month, assembly capacity of 105 and outbound capacity of 110. Opening stock and safety targets are 10 finished vehicles and 20 units of each part. Each vehicle needs one battery pack, drive motor, inverter, body shell, seat set and brake kit.
+The default plan starts with 1,000 new orders per month, assembly capacity of 1,050 and outbound capacity of 1,100. Opening stock and safety targets are 100 finished vehicles and 200 units of each part. Each vehicle needs one battery pack, drive motor, inverter, body shell, seat set and brake kit.
 
 - Baseline edits affect all three plans. Edits apply to the selected month unless copied forward.
 - Challenges change demand, capacity or safety targets. Overlapping percentages multiply before rounding to whole units. Management responses add capacity or raise inventory targets in the third plan only.

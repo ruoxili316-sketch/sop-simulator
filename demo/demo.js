@@ -3,15 +3,15 @@ const eventRow = (type,pct,from=0,duration=3,scope=0) => ({type,pct,from,duratio
 // Month indices and action types follow the full simulator.
 const cases = [
   ['Inbound delay','−30%',0,[eventRow(5,30)],3,
-    'A shipping disruption cuts monthly battery transport from 110 to 77 units. How long can inventory protect customers?'],
+    'A shipping disruption cuts monthly battery transport from 1,100 to 770 units. How long can inventory protect customers?'],
   ['Battery shortage','−30%',3,[eventRow(2,30,3)],1,
-    'Battery supply falls to 74 units per month. Other components keep arriving, tying up cash in incomplete sets.'],
+    'Battery supply falls to 735 units per month. Other components keep arriving, tying up cash in incomplete sets.'],
   ['Demand surge','+30%',3,[eventRow(0,30,3)],5,
-    'Orders jump to 130 vehicles a month. The plant can normally build 105, and carriers can ship 110.'],
+    'Orders jump to 1,300 vehicles a month. The plant can normally build 1,050, and carriers can ship 1,100.'],
   ['Plant downtime','−30%',3,[eventRow(4,30,3)],2,
-    'Maintenance reduces assembly capacity to 74 vehicles a month. Can extra shifts prevent missed deliveries?'],
+    'Maintenance reduces assembly capacity to 735 vehicles a month. Can extra shifts prevent missed deliveries?'],
   ['Demand decline','−30%',3,[eventRow(1,30,3)],0,
-    'Orders fall to 70 per month. Production adjusts immediately. Try building extra stock and compare its cost with doing nothing.'],
+    'Orders fall to 700 per month. Production adjusts immediately. Try building extra stock and compare its cost with doing nothing.'],
   ['Inventory cut','−50%',0,[eventRow(7,50,0,6,2),eventRow(5,30,3)],6,
     'Safety stock targets are halved for six months. A battery freight disruption hits in months 4–6. Is a smaller buffer worth the risk?']
 ]
@@ -80,8 +80,8 @@ function update(){
   }
   if(action===0&&selected===4)story='The plant builds fewer vehicles and keeps its safety stock. The drop in contribution comes from lower sales volume.'
   if(selected===0&&action===3){
-    headline='Expedited freight clears the bottleneck.'
-    story='Spending '+money(premium)+' on freight prevents '+months(challenge)+' months of backlog. After higher inventory costs, the decision recovers '+money(gain)+' in contribution.'
+    headline='Expedited freight reduces the backlog.'
+    story='Spending '+money(premium)+' on freight reduces peak backlog from '+peak(challenge)+' to '+peak(managed)+' vehicles. The net benefit over 12 months is '+money(gain)+' in contribution.'
   }
   $('headline').textContent=headline
   $('story').textContent=story
